@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   deploy:
+    # fork 仓库没有 Cloudflare 密钥，只在上游官方仓库执行，避免每次 push 都报错
+    if: github.repository == 'notionnext-org/NotionNext'
     runs-on: ubuntu-latest
     permissions:
       contents: read
